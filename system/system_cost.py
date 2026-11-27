@@ -41,8 +41,10 @@ D  Classical plane at the required distance:
 I6 Decoder choice: B for every hardware decoder, with its own reaction wait and the Lambda fit of its FIT decoder
      (paired samples, CNN readout, hard and soft points), relative to Micro Blossom at 1000 ns hard.
 
-Usage: python system/system_cost.py [--data DIR]   (reads DIR/summary.json, decoders_summary.json, decode_timing*;
-       prints tables, writes DIR/system_cost.json; DIR defaults to $ORAQLE_WORK/system)
+Usage: python system/system_cost.py [--data DIR] [--latency SET]   (reads DIR/summary.json, decoders_summary.json,
+       decode_timing*; prints tables, writes DIR/system_cost.json; DIR defaults to $ORAQLE_WORK/system)
+       --latency picks the discriminator latency t_disc (discriminators.LATENCY_SETS): hls (the paper's, default),
+       v80-baked or v80-loadable (routed quecto-readout slots); a non-default set writes system_cost_<SET>.json.
 External inputs (qshell, CXL-Quantum, Helios paper) and the derivation of UNIFORM_FRACTION
 (system/derive_uniform_fraction.py): results/external/README.md.
 """
@@ -57,7 +59,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from discriminators import LATENCY_NS
+from discriminators import LATENCY_SETS
 from workloads import WORKLOADS
 
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -68,6 +70,7 @@ BUDGET = 0.01                     # total program failure probability
 GATES_NS = 340
 FRAME_NS = 100                    # frame update and branch selection
 TARGET = "1e-09"
+LATENCY = "hls"                   # discriminator latency set (discriminators.LATENCY_SETS); override with --latency
 
 HELIOS_P99_NS = 308               # d = 9, p = 1e-3
 QSHELL_P = [1e-4, 3e-4, 1e-3, 2e-3, 3e-3, 5e-3, 1e-2]
@@ -112,7 +115,8 @@ def helios_latency():
 def reaction_wait(decoder, model, T, helios):
     spec = DECODERS[decoder]
     t_dec = helios[T]["p99_ns"] * spec["scale"] if spec["lat_ns"] is None else spec["lat_ns"]
-    R = (LATENCY_NS.get(model) or 74) + t_dec + FRAME_NS
+    lat = LATENCY_SETS[LATENCY]
+    R = (lat.get(model) or lat["MCMit-CNN"]) + t_dec + FRAME_NS
     return R, max(1, math.ceil(R / (T + GATES_NS)))
 
 
@@ -156,15 +160,20 @@ def cpu_cores(fits, d, T):
 
 
 def main():
-    global DATA
+    global DATA, LATENCY
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=DATA)
-    DATA = ap.parse_args().data
+    ap.add_argument("--latency", default=LATENCY, choices=sorted(LATENCY_SETS),
+                    help="discriminator latency set; anything but hls writes system_cost_<set>.json")
+    args = ap.parse_args()
+    DATA, LATENCY = args.data, args.latency
+    print(f"discriminator latency ({LATENCY}):",
+          ", ".join(f"{m} {v} ns" for m, v in LATENCY_SETS[LATENCY].items() if v))
     S = json.load(open(os.path.join(DATA, "summary.json")))
     disc = {(s["label"], s["T"]): s for s in S["disc_hi"] if "a" in s and s.get("Lambda", 0) > 1}
     helios = helios_latency()
     fits = cpu_model()
-    out = dict(budget=BUDGET, frame_ns=FRAME_NS, helios=helios, cpu_fits=fits, reaction={}, per_lq={}, workloads={})
+    out = dict(budget=BUDGET, frame_ns=FRAME_NS, latency_set=LATENCY, latency_ns=LATENCY_SETS[LATENCY], helios=helios, cpu_fits=fits, reaction={}, per_lq={}, workloads={})
 
     print("== Helios p99 per readout length (detection density -> equivalent uniform p -> qshell growth)")
     for T, h in sorted(helios.items()):
@@ -238,7 +247,8 @@ def main():
                     rows[f"{T}/{f}/{dec}"] = dict(r, Lambda=s["Lambda"], fit=spec["fit"])
         print_rows(rows, rows[f"1000/0.0/{REFERENCE}"]["runtime_s"])
         out["decoder_choice"][name] = rows
-    json.dump(out, open(os.path.join(DATA, "system_cost.json"), "w"), indent=1, default=float)
+    name = "system_cost.json" if LATENCY == "hls" else f"system_cost_{LATENCY}.json"
+    json.dump(out, open(os.path.join(DATA, name), "w"), indent=1, default=float)
     print("\n* CPU cores extrapolated beyond the measured distances")
 
 

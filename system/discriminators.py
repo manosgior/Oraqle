@@ -31,6 +31,30 @@ FIDELITY = {
 # FPGA inference latency per model, ns (paper Table tab:fpga_resources); None = does not fit
 LATENCY_NS = {"QubiCML": 38, "HERQULES": 38, "MCMit-CNN": 74, "KLiNQ": 42, "Baseline FNN": None, "MCMit-T": None}
 
+# Alternative latency sets for system_cost.py --latency (the paper uses "hls" = LATENCY_NS).
+# "hls" is C-synthesis of the NN core alone at 2 ns: no front-end, no decode, no output beat, not routed.
+# The "v80-*" sets are quecto-readout board targets on the AMD Alveo V80 (the card Micro Blossom's latency is for):
+# cycles from the last input beat of a 1 us Lienhard window to the output beat carrying bit, confidence and leak flag,
+# times the signed-off run clock; the front-end streams with the window (S = 2 samples per beat, keeps up with
+# 500 MS/s), RTL co-simulation bit-exact against the reference model and confirming the schedule ("verified" by
+# `qro contract`), Vivado 2025.1. Baked: NN weights in the bitstream; loadable: NN weights are CSRs, so a daily
+# retrain is a register write. Sources (quecto-readout, cluster 2026-11-19..22):
+#   QubiCML   build_lienhard/qubicml       16 bit  baked 30 x 2.45   loadable 28 x 2.40
+#   HERQULES  synth/cnnlat/herq8 (int8, flattened core)  baked 30 x 2.50
+#             build_lienhard8/herqules (int8)            loadable 32 x 2.90
+#   KLiNQ     build_lienhard/klinq         16 bit  baked 35 x 3.10   loadable 33 x 2.70
+#   MCMit-CNN build_cnn/cnn (int8): quecto-readout's `cnn`, the MCMit-CNN with its first convolution moved into the
+#             front-end; baked 23 x 3.00, loadable 24 x 3.30. Its fidelity is at least MCMit-CNN's at 1000 ns
+#             (0.9103 vs 0.9104 F5Q, both Lienhard) but it has not been trained at shorter lengths: FIDELITY keeps
+#             the MCMit-CNN values.
+LATENCY_SETS = {
+    "hls": LATENCY_NS,
+    "v80-baked": {"QubiCML": 73.5, "HERQULES": 75.0, "MCMit-CNN": 69.0, "KLiNQ": 108.5,
+                  "Baseline FNN": None, "MCMit-T": None},
+    "v80-loadable": {"QubiCML": 67.2, "HERQULES": 92.8, "MCMit-CNN": 79.2, "KLiNQ": 89.1,
+                     "Baseline FNN": None, "MCMit-T": None},
+}
+
 
 def measure_error(model, T):
     q1, _, q3, q4, q5 = FIDELITY[model][T]
