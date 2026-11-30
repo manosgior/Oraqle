@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/manosgior/oraqle-ecc11/oraqle/system/plot_readout_bottleneck.py", line 444, in <module>
+    FIGURES[name]()
+  File "/home/manosgior/oraqle-ecc11/oraqle/system/plot_readout_bottleneck.py", line 427, in <lambda>
+    FIGURES = {"spacetime": lambda: spacetime_figure(), "decoder": lambda: decoder_figure(),
+                                                                           ^^^^^^^^^^^^^^^^
+  File "/home/manosgior/oraqle-ecc11/oraqle/system/plot_readout_bottleneck.py", line 185, in decoder_figure
+    ax.plot(DURATIONS, [rows[T]["batch_ns_per_round"] / rows[1000]["batch_ns_per_round"] for T in DURATIONS],
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manosgior/oraqle-ecc11/oraqle/system/plot_readout_bottleneck.py", line 185, in <listcomp>
+    ax.plot(DURATIONS, [rows[T]["batch_ns_per_round"] / rows[1000]["batch_ns_per_round"] for T in DURATIONS],
+                        ~~~~^^^
+KeyError: 200

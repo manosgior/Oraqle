@@ -1,0 +1,302 @@
+== Helios p99 per readout length (detection density -> equivalent uniform p -> qshell growth)
+T=  200: detections 0.330  p_equiv 0.0294  p99 1457 ns  (extrapolated)
+T=  400: detections 0.160  p_equiv 0.0116  p99 1145 ns  (extrapolated)
+T=  600: detections 0.113  p_equiv 0.0077  p99 1008 ns
+T=  800: detections 0.104  p_equiv 0.0070  p99 977 ns
+T= 1000: detections 0.101  p_equiv 0.0068  p99 966 ns
+CPU fits tau = c d^k: T=200: k=2.53 (d<=15)  T=400: k=2.81 (d<=57)  T=600: k=2.90 (d<=57)  T=800: k=2.87 (d<=57)  T=1000: k=3.00 (d<=57)
+Decoder LUT ~ d^3.39 (Helios Table I, d >= 9); one V80 holds Helios up to d=21, Micro Blossom up to d=19
+
+== reaction R and wait w (rounds per feed-forward step), MCMit-CNN
+decoder                       400           600           800          1000
+Micro Blossom          0.95us w=2    0.95us w=2    0.95us w=1    0.95us w=1
+Helios (weighted)      3.07us w=5    2.73us w=3    2.65us w=3    2.62us w=2
+Helios                 1.32us w=2    1.18us w=2    1.15us w=2    1.14us w=1
+GPU                    2.27us w=4    2.27us w=3    2.27us w=2    2.27us w=2
+
+== D per logical qubit at 1e-09 per op
+model           T    d  Gb/s 1b      2b      8b  V80 Hel  V80 MB     CPU
+Baseline FNN  400  129    22.49    45.0   179.9   382.03  509.26  19949*
+Baseline FNN  600   85     7.69    15.4    61.5    93.04  124.03   3750*
+Baseline FNN  800   81     5.75    11.5    46.0    79.03  105.35   2552*
+Baseline FNN 1000   85     5.39    10.8    43.1    93.04  124.03   2783*
+HERQULES      400  165    36.79    73.6   294.3   879.08 1171.84  39830*
+HERQULES      600   95     9.60    19.2    76.8   135.59  180.75   5178*
+HERQULES      800   93     7.59    15.2    60.7   126.17  168.19   3794*
+HERQULES     1000   91     6.18    12.4    49.4   117.21  156.25   3416*
+KLiNQ         400  135    24.63    49.3   197.0   445.60  594.01  22667*
+KLiNQ         600   95     9.60    19.2    76.8   135.59  180.75   5178*
+KLiNQ         800   91     7.26    14.5    58.1   117.21  156.25   3564*
+KLiNQ        1000  101     7.61    15.2    60.9   166.84  222.40   4673*
+MCMit-CNN     400  139    26.11    52.2   208.9   491.91  655.74  24605*
+MCMit-CNN     600   83     7.33    14.7    58.6    85.84  114.42   3499*
+MCMit-CNN     800   77     5.20    10.4    41.6    66.58   88.75   2207*
+MCMit-CNN    1000   79     4.66     9.3    37.3    72.62   96.80   2234*
+MCMit-T       400  127    21.79    43.6   174.4   362.35  483.02  19093*
+MCMit-T       600   83     7.33    14.7    58.6    85.84  114.42   3499*
+MCMit-T       800   77     5.20    10.4    41.6    66.58   88.75   2207*
+MCMit-T      1000   81     4.90     9.8    39.2    79.03  105.35   2408*
+QubiCML       400  179    43.30    86.6   346.4  1158.19 1543.91  50069*
+QubiCML       600  109    12.64    25.3   101.1   215.96  287.89   7717*
+QubiCML       800   97     8.25    16.5    66.0   145.50  193.96   4281*
+QubiCML      1000  121    10.93    21.9    87.4   307.58  410.02   8042*
+
+== Adder-14: N_L=30 steps=28 cliff=0  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   43      110,910     1.7 ms  1.00    41.4    370
+MCMit-CNN/1000  GPU                  2   43      110,910     1.7 ms  1.02    41.4      -
+MCMit-CNN/800   Micro Blossom        1   43      110,910     1.4 ms  0.85    48.6    370
+MCMit-CNN/800   GPU                  2   43      110,910     1.5 ms  0.87    48.6      -
+MCMit-CNN/600   Micro Blossom        2   45      121,470     1.3 ms  0.75    64.6    432
+MCMit-CNN/600   GPU                  3   45      121,470     1.3 ms  0.76    64.6      -
+MCMit-CNN/400   Micro Blossom        2   79      374,430     1.7 ms  1.01   253.0   2904
+MCMit-CNN/400   GPU                  4   79      374,430     1.7 ms  1.03   253.0      -
+HERQULES/600    Micro Blossom        1   53      168,510     1.4 ms  0.86    89.6    752
+HERQULES/600    GPU                  3   53      168,510     1.5 ms  0.89    89.6      -
+QubiCML/600     Micro Blossom        1   61      223,230     1.7 ms  0.98   118.7   1210
+QubiCML/600     GPU                  3   61      223,230     1.7 ms  1.01   118.7      -
+QubiCML/1000    Micro Blossom        1   67      269,310     2.6 ms  1.53   100.5   1662
+QubiCML/1000    GPU                  2   67      269,310     2.6 ms  1.56   100.5      -
+
+== QFT-30: N_L=30 steps=6840 cliff=30  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   65      253,470   616.7 ms  1.00    94.6   1500
+MCMit-CNN/1000  GPU                  2   65      253,470   625.9 ms  1.01    94.6      -
+MCMit-CNN/800   Micro Blossom        1   63      238,110   509.0 ms  0.83   104.4   1350
+MCMit-CNN/800   GPU                  2   63      238,110   516.8 ms  0.84   104.4      -
+MCMit-CNN/600   Micro Blossom        2   67      269,310   452.0 ms  0.73   143.2   1662
+MCMit-CNN/600   GPU                  3   67      269,310   458.4 ms  0.74   143.2      -
+MCMit-CNN/400   Micro Blossom        2  115      793,470   599.8 ms  0.97   536.1  10355
+MCMit-CNN/400   GPU                  4  115      793,470   610.0 ms  0.99   536.1      -
+HERQULES/600    Micro Blossom        1   77      355,710   510.1 ms  0.83   189.2   2663
+HERQULES/600    GPU                  3   77      355,710   523.0 ms  0.85   189.2      -
+QubiCML/600     Micro Blossom        1   89      475,230   587.6 ms  0.95   252.8   4348
+QubiCML/600     GPU                  3   89      475,230   600.5 ms  0.97   252.8      -
+QubiCML/1000    Micro Blossom        1   99      588,030   929.7 ms  1.51   219.4   6235
+QubiCML/1000    GPU                  2   99      588,030   938.9 ms  1.52   219.4      -
+
+== Grover-16: N_L=30 steps=11256 cliff=1005  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   67      269,310     1.13 s  1.00   100.5   1662
+MCMit-CNN/1000  GPU                  2   67      269,310     1.15 s  1.01   100.5      -
+MCMit-CNN/800   Micro Blossom        1   65      253,470   935.3 ms  0.83   111.2   1500
+MCMit-CNN/800   GPU                  2   65      253,470   948.2 ms  0.84   111.2      -
+MCMit-CNN/600   Micro Blossom        2   69      285,630   827.9 ms  0.73   151.9   1837
+MCMit-CNN/600   GPU                  3   69      285,630   838.5 ms  0.74   151.9      -
+MCMit-CNN/400   Micro Blossom        2  119      849,630     1.11 s  0.98   574.1  11626
+MCMit-CNN/400   GPU                  4  119      849,630     1.12 s  0.99   574.1      -
+HERQULES/600    Micro Blossom        1   81      393,630   955.7 ms  0.84   209.4   3161
+HERQULES/600    GPU                  3   81      393,630   976.8 ms  0.86   209.4      -
+QubiCML/600     Micro Blossom        1   93      518,910     1.09 s  0.97   276.0   5046
+QubiCML/600     GPU                  3   93      518,910     1.12 s  0.98   276.0      -
+QubiCML/1000    Micro Blossom        1  103      636,510     1.72 s  1.52   237.5   7130
+QubiCML/1000    GPU                  2  103      636,510     1.74 s  1.54   237.5      -
+
+== Ising-30: N_L=30 steps=18000 cliff=0  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   67      269,310     1.66 s  1.00   100.5   1662
+MCMit-CNN/1000  GPU                  2   67      269,310     1.69 s  1.01   100.5      -
+MCMit-CNN/800   Micro Blossom        1   67      269,310     1.42 s  0.85   118.1   1662
+MCMit-CNN/800   GPU                  2   67      269,310     1.44 s  0.86   118.1      -
+MCMit-CNN/600   Micro Blossom        2   71      302,430     1.25 s  0.75   160.9   2023
+MCMit-CNN/600   GPU                  3   71      302,430     1.27 s  0.76   160.9      -
+MCMit-CNN/400   Micro Blossom        2  121      878,430     1.65 s  0.99   593.5  12301
+MCMit-CNN/400   GPU                  4  121      878,430     1.68 s  1.01   593.5      -
+HERQULES/600    Micro Blossom        1   81      393,630     1.40 s  0.84   209.4   3161
+HERQULES/600    GPU                  3   81      393,630     1.44 s  0.86   209.4      -
+QubiCML/600     Micro Blossom        1   95      541,470     1.64 s  0.99   288.0   5423
+QubiCML/600     GPU                  3   95      541,470     1.68 s  1.01   288.0      -
+QubiCML/1000    Micro Blossom        1  105      661,470     2.58 s  1.55   246.8   7610
+QubiCML/1000    GPU                  2  105      661,470     2.60 s  1.57   246.8      -
+
+== Adder-1024: N_L=2050 steps=2048 cliff=0  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   75   23,060,450   211.3 ms  1.00  8603.9 166431
+MCMit-CNN/1000  GPU                  2   75   23,060,450   214.1 ms  1.01  8603.9      -
+MCMit-CNN/800   Micro Blossom        1   75   23,060,450   179.8 ms  0.85 10113.3 166431
+MCMit-CNN/800   GPU                  2   75   23,060,450   182.1 ms  0.86 10113.3      -
+MCMit-CNN/600   Micro Blossom        2   79   25,586,050   157.9 ms  0.75 13608.5 198445
+MCMit-CNN/600   GPU                  3   79   25,586,050   159.8 ms  0.76 13608.5      -
+MCMit-CNN/400   Micro Blossom        2  135   74,720,450   209.1 ms  0.99 50485.41217718
+MCMit-CNN/400   GPU                  4  135   74,720,450   212.2 ms  1.00 50485.4      -
+HERQULES/600    Micro Blossom        1   91   33,950,050   179.0 ms  0.85 18057.4 320316
+HERQULES/600    GPU                  3   91   33,950,050   182.9 ms  0.87 18057.4      -
+QubiCML/600     Micro Blossom        1  105   45,200,450   206.0 ms  0.97 24041.7 519997
+QubiCML/600     GPU                  3  105   45,200,450   209.8 ms  0.99 24041.7      -
+QubiCML/1000    Micro Blossom        1  117   56,122,850   326.6 ms  1.55 20940.6 750108
+QubiCML/1000    GPU                  2  117   56,122,850   329.3 ms  1.56 20940.6      -
+
+== Ising-100: N_L=100 steps=180000 cliff=0  (failure budget 0.01)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+MCMit-CNN/1000  Micro Blossom        1   81    1,312,100    20.02 s  1.00   489.6  10535
+MCMit-CNN/1000  GPU                  2   81    1,312,100    20.26 s  1.01   489.6      -
+MCMit-CNN/800   Micro Blossom        1   79    1,248,100    16.62 s  0.83   547.4   9680
+MCMit-CNN/800   GPU                  2   79    1,248,100    16.83 s  0.84   547.4      -
+MCMit-CNN/600   Micro Blossom        2   85    1,444,900    14.89 s  0.74   768.5  12403
+MCMit-CNN/600   GPU                  3   85    1,444,900    15.06 s  0.75   768.5      -
+MCMit-CNN/400   Micro Blossom        2  143    4,089,700    19.45 s  0.97  2763.2  72185
+MCMit-CNN/400   GPU                  4  143    4,089,700    19.71 s  0.98  2763.2      -
+HERQULES/600    Micro Blossom        1   97    1,881,700    16.75 s  0.84  1000.9  19396
+HERQULES/600    GPU                  3   97    1,881,700    17.09 s  0.85  1000.9      -
+QubiCML/600     Micro Blossom        1  113    2,553,700    19.46 s  0.97  1358.3  32525
+QubiCML/600     GPU                  3  113    2,553,700    19.80 s  0.99  1358.3      -
+QubiCML/1000    Micro Blossom        1  125    3,124,900    30.63 s  1.53  1166.0  45775
+QubiCML/1000    GPU                  2  125    3,124,900    30.87 s  1.54  1166.0      -
+
+== decoder choice, Adder-14 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2   75      337,470     1.6 ms  1.31   228.0   2436
+400/0.0         Helios (weighted)    5   75      337,470     1.7 ms  1.36   228.0   1827
+400/0.0         GPU                  4   75      337,470     1.7 ms  1.34   228.0      -
+400/0.1         Micro Blossom        2   51      156,030     1.1 ms  0.90   105.4    660
+400/0.1         Helios (weighted)    5   51      156,030     1.2 ms  0.95   105.4    495
+400/0.1         Helios               2   85      433,470     1.8 ms  1.47   292.9   2791
+400/0.1         GPU                  4   51      156,030     1.2 ms  0.94   105.4      -
+600/0.0         Micro Blossom        2   39       91,230     1.1 ms  0.89    48.5    266
+600/0.0         Helios (weighted)    3   39       91,230     1.1 ms  0.91    48.5    200
+600/0.0         Helios               2   81      393,630     2.2 ms  1.79   209.4   2371
+600/0.0         GPU                  3   39       91,230     1.1 ms  0.91    48.5      -
+600/0.05        Micro Blossom        2   33       65,310     0.9 ms  0.77    34.7    151
+600/0.05        Helios (weighted)    3   33       65,310     1.0 ms  0.79    34.7    113
+600/0.05        Helios               2   47      132,510     1.3 ms  1.06    70.5    375
+600/0.05        GPU                  3   33       65,310     1.0 ms  0.79    34.7      -
+800/0.0         Micro Blossom        1   33       65,310     1.1 ms  0.90    28.6    151
+800/0.0         Helios (weighted)    3   33       65,310     1.2 ms  0.95    28.6    113
+800/0.0         Helios               2   65      253,470     2.2 ms  1.75   111.2   1125
+800/0.0         GPU                  2   33       65,310     1.1 ms  0.93    28.6      -
+1000/0.0        Micro Blossom        1   31       57,630     1.2 ms  1.00    21.5    122
+1000/0.0        Helios (weighted)    2   31       57,630     1.3 ms  1.03    21.5     92
+1000/0.0        Helios               1   59      208,830     2.3 ms  1.85    77.9    811
+1000/0.0        GPU                  2   31       57,630     1.3 ms  1.03    21.5      -
+
+== decoder choice, QFT-30 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2  111      739,230   579.5 ms  1.28   499.5   9185
+400/0.0         Helios (weighted)    5  111      739,230   594.7 ms  1.32   499.5   6890
+400/0.0         GPU                  4  111      739,230   589.6 ms  1.31   499.5      -
+400/0.1         Micro Blossom        2   75      337,470   396.5 ms  0.88   228.0   2436
+400/0.1         Helios (weighted)    5   75      337,470   411.7 ms  0.91   228.0   1827
+400/0.1         Helios               2  123      907,710   640.5 ms  1.42   613.3   9754
+400/0.1         GPU                  4   75      337,470   406.6 ms  0.90   228.0      -
+600/0.0         Micro Blossom        2   59      208,830   400.3 ms  0.89   111.1   1081
+600/0.0         Helios (weighted)    3   59      208,830   406.8 ms  0.90   111.1    811
+600/0.0         Helios               2  121      878,430   800.7 ms  1.78   467.2   9227
+600/0.0         GPU                  3   59      208,830   406.8 ms  0.90   111.1      -
+600/0.05        Micro Blossom        2   49      144,030   335.7 ms  0.74    76.6    576
+600/0.05        Helios (weighted)    3   51      156,030   355.1 ms  0.79    83.0    495
+600/0.05        Helios               2   69      285,630   464.9 ms  1.03   151.9   1378
+600/0.05        GPU                  3   49      144,030   342.2 ms  0.76    76.6      -
+800/0.0         Micro Blossom        1   51      156,030   415.1 ms  0.92    68.4    660
+800/0.0         Helios (weighted)    3   51      156,030   430.6 ms  0.95    68.4    495
+800/0.0         Helios               2   95      541,470   767.4 ms  1.70   237.5   4068
+800/0.0         GPU                  2   51      156,030   422.8 ms  0.94    68.4      -
+1000/0.0        Micro Blossom        1   47      132,510   451.0 ms  1.00    49.4    500
+1000/0.0        Helios (weighted)    2   47      132,510   460.2 ms  1.02    49.4    375
+1000/0.0        Helios               1   87      454,110   819.3 ms  1.82   169.4   3020
+1000/0.0        GPU                  2   47      132,510   460.2 ms  1.02    49.4      -
+
+== decoder choice, Grover-16 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2  113      766,110     1.05 s  1.31   517.6   9758
+400/0.0         Helios (weighted)    5  115      793,470     1.09 s  1.36   536.1   7768
+400/0.0         GPU                  4  115      793,470     1.09 s  1.35   536.1      -
+400/0.1         Micro Blossom        2   77      355,710   724.4 ms  0.90   240.3   2663
+400/0.1         Helios (weighted)    5   77      355,710   749.4 ms  0.93   240.3   1997
+400/0.1         Helios               2  127      967,710     1.18 s  1.47   653.8  10870
+400/0.1         GPU                  4   77      355,710   741.0 ms  0.92   240.3      -
+600/0.0         Micro Blossom        2   61      223,230   735.7 ms  0.92   118.7   1210
+600/0.0         Helios (weighted)    3   61      223,230   746.3 ms  0.93   118.7    908
+600/0.0         Helios               2  125      937,470     1.47 s  1.83   498.6  10302
+600/0.0         GPU                  3   61      223,230   746.3 ms  0.93   118.7      -
+600/0.05        Micro Blossom        2   51      156,030   620.5 ms  0.77    83.0    660
+600/0.05        Helios (weighted)    3   51      156,030   631.1 ms  0.79    83.0    495
+600/0.05        Helios               2   73      319,710   874.0 ms  1.09   170.0   1667
+600/0.05        GPU                  3   51      156,030   631.1 ms  0.79    83.0      -
+800/0.0         Micro Blossom        1   53      168,510   767.6 ms  0.96    73.9    752
+800/0.0         Helios (weighted)    3   53      168,510   793.3 ms  0.99    73.9    564
+800/0.0         Helios               2   99      588,030     1.42 s  1.77   257.9   4677
+800/0.0         GPU                  2   53      168,510   780.5 ms  0.97    73.9      -
+1000/0.0        Micro Blossom        1   47      132,510   803.7 ms  1.00    49.4    500
+1000/0.0        Helios (weighted)    2   49      144,030   851.7 ms  1.06    53.7    432
+1000/0.0        Helios               1   89      475,230     1.49 s  1.86   177.3   3262
+1000/0.0        GPU                  2   49      144,030   851.7 ms  1.06    53.7      -
+
+== decoder choice, Ising-30 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2  117      821,310     1.60 s  1.30   554.9  10977
+400/0.0         Helios (weighted)    5  117      821,310     1.64 s  1.33   554.9   8235
+400/0.0         GPU                  4  117      821,310     1.63 s  1.32   554.9      -
+400/0.1         Micro Blossom        2   79      374,430     1.09 s  0.89   253.0   2904
+400/0.1         Helios (weighted)    5   79      374,430     1.13 s  0.92   253.0   2179
+400/0.1         Helios               2  129      998,430     1.76 s  1.43   674.6  11461
+400/0.1         GPU                  4   79      374,430     1.12 s  0.91   253.0      -
+600/0.0         Micro Blossom        2   61      223,230     1.08 s  0.88   118.7   1210
+600/0.0         Helios (weighted)    3   63      238,110     1.13 s  0.92   126.6   1012
+600/0.0         Helios               2  127      967,710     2.20 s  1.79   514.7  10870
+600/0.0         GPU                  3   61      223,230     1.10 s  0.89   118.7      -
+600/0.05        Micro Blossom        2   53      168,510   947.5 ms  0.77    89.6    752
+600/0.05        Helios (weighted)    3   53      168,510   964.4 ms  0.78    89.6    564
+600/0.05        Helios               2   73      319,710     1.29 s  1.05   170.0   1667
+600/0.05        GPU                  3   53      168,510   964.4 ms  0.78    89.6      -
+800/0.0         Micro Blossom        1   53      168,510     1.13 s  0.92    73.9    752
+800/0.0         Helios (weighted)    3   53      168,510     1.17 s  0.95    73.9    564
+800/0.0         Helios               2  101      612,030     2.13 s  1.73   268.4   5005
+800/0.0         GPU                  2   53      168,510     1.15 s  0.93    73.9      -
+1000/0.0        Micro Blossom        1   49      144,030     1.23 s  1.00    53.7    576
+1000/0.0        Helios (weighted)    2   49      144,030     1.25 s  1.02    53.7    432
+1000/0.0        Helios               1   91      496,830     2.24 s  1.82   185.4   3516
+1000/0.0        GPU                  2   49      144,030     1.25 s  1.02    53.7      -
+
+== decoder choice, Adder-1024 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2  129   68,226,050   200.0 ms  1.28 46097.31043990
+400/0.0         Helios (weighted)    5  131   70,358,050   207.6 ms  1.33 47537.8 825043
+400/0.0         GPU                  4  129   68,226,050   203.1 ms  1.30 46097.3      -
+400/0.1         Micro Blossom        2   87   31,030,850   136.4 ms  0.87 20965.4 275093
+400/0.1         Helios (weighted)    5   89   32,474,050   144.0 ms  0.92 21940.5 222873
+400/0.1         Helios               2  143   83,838,850   221.3 ms  1.41 56646.51110088
+400/0.1         GPU                  4   87   31,030,850   139.4 ms  0.89 20965.4      -
+600/0.0         Micro Blossom        2   69   19,518,050   138.6 ms  0.89 10380.9 125495
+600/0.0         Helios (weighted)    3   69   19,518,050   140.5 ms  0.90 10380.9  94142
+600/0.0         Helios               2  141   81,510,050   277.2 ms  1.77 43355.31058392
+600/0.0         GPU                  3   69   19,518,050   140.5 ms  0.90 10380.9      -
+600/0.05        Micro Blossom        2   59   14,270,050   119.4 ms  0.76  7589.4  73858
+600/0.05        Helios (weighted)    3   59   14,270,050   121.3 ms  0.78  7589.4  55406
+600/0.05        Helios               2   83   28,242,850   165.6 ms  1.06 15021.7 175965
+600/0.05        GPU                  3   59   14,270,050   121.3 ms  0.78  7589.4      -
+800/0.0         Micro Blossom        1   59   14,270,050   142.4 ms  0.91  6257.9  73858
+800/0.0         Helios (weighted)    3   59   14,270,050   147.1 ms  0.94  6257.9  55406
+800/0.0         Helios               2  111   50,514,050   266.2 ms  1.70 22154.4 470837
+800/0.0         GPU                  2   59   14,270,050   144.8 ms  0.93  6257.9      -
+1000/0.0        Micro Blossom        1   55   12,400,450   156.4 ms  1.00  4626.3  58233
+1000/0.0        Helios (weighted)    2   55   12,400,450   159.2 ms  1.02  4626.3  43684
+1000/0.0        Helios               1  103   43,494,850   288.2 ms  1.84 16228.7 365493
+1000/0.0        GPU                  2   55   12,400,450   159.2 ms  1.02  4626.3      -
+
+== decoder choice, Ising-100 (CNN readout; Lambda of each decoder's FIT; f = flagged fraction)
+config          decoder              w    d  phys qubits    runtime   rel    Gb/s   V80s
+400/0.0         Micro Blossom        2  139    3,864,100    18.91 s  1.29  2610.8  65574
+400/0.0         Helios (weighted)    5  141    3,976,100    19.58 s  1.33  2686.5  51629
+400/0.0         GPU                  4  139    3,864,100    19.18 s  1.30  2610.8      -
+400/0.1         Micro Blossom        2   95    1,804,900    13.05 s  0.89  1219.5  18075
+400/0.1         Helios (weighted)    5   95    1,804,900    13.45 s  0.91  1219.5  13559
+400/0.1         Helios               2  153    4,681,700    20.78 s  1.41  3163.2  68076
+400/0.1         GPU                  4   95    1,804,900    13.32 s  0.91  1219.5      -
+600/0.0         Micro Blossom        2   73    1,065,700    12.86 s  0.87   566.8   7409
+600/0.0         Helios (weighted)    3   75    1,124,900    13.37 s  0.91   598.3   6090
+600/0.0         Helios               2  151    4,560,100    26.06 s  1.77  2425.5  65110
+600/0.0         GPU                  3   75    1,124,900    13.37 s  0.91   598.3      -
+600/0.05        Micro Blossom        2   63      793,700    11.17 s  0.76   422.1   4499
+600/0.05        Helios (weighted)    3   63      793,700    11.34 s  0.77   422.1   3375
+600/0.05        Helios               2   89    1,584,100    15.57 s  1.06   842.6  10872
+600/0.05        GPU                  3   63      793,700    11.34 s  0.77   422.1      -
+800/0.0         Micro Blossom        1   63      793,700    13.34 s  0.91   348.1   4499
+800/0.0         Helios (weighted)    3   63      793,700    13.75 s  0.93   348.1   3375
+800/0.0         Helios               2  119    2,832,100    25.03 s  1.70  1242.1  29070
+800/0.0         GPU                  2   63      793,700    13.54 s  0.92   348.1      -
+1000/0.0        Micro Blossom        1   59      696,100    14.71 s  1.00   259.7   3603
+1000/0.0        Helios (weighted)    2   59      696,100    14.95 s  1.02   259.7   2703
+1000/0.0        Helios               1  109    2,376,100    26.77 s  1.82   886.6  21596
+1000/0.0        GPU                  2   59      696,100    14.95 s  1.02   259.7      -
+
+* CPU cores extrapolated beyond the measured distances

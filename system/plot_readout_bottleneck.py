@@ -179,7 +179,8 @@ def decoder_figure():
     ax.text(17.4, 7.5, "1000 ns", color=RAMP[-1], fontsize=5.8, ha="right", va="top", fontweight="bold")
 
     ax = axs[1]
-    sel = [5, 9, 13, 17]
+    full = sorted(d for d in {r["d"] for r in dec} if set(DURATIONS) <= {r["T"] for r in dec if r["d"] == d})
+    sel = [d for d in (5, 9, 13) if d in full] + [full[-1]]     # 17 for lattice-sim, 15 for ECCentric
     for i, d in enumerate(sel):
         rows = {r["T"]: r for r in dec if r["d"] == d}
         ax.plot(DURATIONS, [rows[T]["batch_ns_per_round"] / rows[1000]["batch_ns_per_round"] for T in DURATIONS],
