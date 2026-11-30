@@ -17,6 +17,7 @@ Usage: python system/plot_readout_bottleneck.py [--data results/system] [--out $
 (the plots/ names above are the file names the paper includes; they are written to --out)
 """
 import argparse
+import math
 import json
 import os
 
@@ -38,13 +39,18 @@ from oraqle_env import OUT as _OUT_ROOT, RESULTS  # noqa: E402
 DATA = str(RESULTS / "system")                         # was <oraqle-ics>/data/sims
 OUT = str(_OUT_ROOT / "paper_figures" / "system")      # was <oraqle-ics>/plots
 S = None                                               # summary.json, loaded by configure()
+SENS = None        # optional second summary.json (e.g. idle x3), drawn dashed in the spacetime figure's (b) and (c)
+SENS_LABEL = "MCMit-CNN, idle $\\times$3"
 
 
-def configure(data=None, out=None):
-    global DATA, OUT, S
+def configure(data=None, out=None, sensitivity=None):
+    global DATA, OUT, S, SENS
     DATA, OUT = data or DATA, out or OUT
     os.makedirs(OUT, exist_ok=True)
     S = json.load(open(os.path.join(DATA, "summary.json")))
+    if sensitivity:
+        sens = json.load(open(os.path.join(sensitivity, "summary.json")))
+        SENS = {(r["label"], r["T"]): r for r in sens["disc_hi" if "disc_hi" in sens else "disc"]}
 
 INK, MUTED, GRID = "#333333", "#666666", "#dddddd"
 BETTER = "#1155cc"
@@ -122,6 +128,10 @@ def spacetime_figure():
         for name, c, m in DISC:
             ys = [disc[(name, T)][key] / (base if "spacetime" in key else 1) for T in Tx]
             ax.plot(Tx, ys, color=c, marker=m, ms=4.2, lw=1.4, mec="black", mew=0.5, zorder=3)
+        if SENS:
+            ys = [SENS[("MCMit-CNN", T)][key] / (base if "spacetime" in key else 1) for T in Tx]
+            ax.plot(Tx, ys, color=DISC[0][1], marker="o", ms=4.2, lw=1.2, ls="--", mfc="white", mec=DISC[0][1],
+                    mew=0.9, zorder=3)
         ax.axvspan(150, 300, color="#eeeeee", lw=0, zorder=0)
         ax.text(225, 0.5, "above\nthreshold", transform=ax.get_xaxis_transform(), fontsize=6, color=MUTED,
                 ha="center", va="center", rotation=90)
@@ -134,16 +144,24 @@ def spacetime_figure():
         banner(ax, "Lower is better ↓")
         title(ax, ttl)
     axs[2].axhline(1, color=MUTED, lw=0.7, ls=":", zorder=1)
-    axs[1].set_ylim(2e3, 5e4)
-    axs[1].set_yticks([2e3, 5e3, 1e4, 2e4, 5e4], ["2k", "5k", "10k", "20k", "50k"])
+    qmax = max(l.get_ydata().max() for l in axs[1].get_lines())
+    if qmax <= 4.5e4:                                  # the published range
+        axs[1].set_ylim(2e3, 5e4)
+        axs[1].set_yticks([2e3, 5e3, 1e4, 2e4, 5e4], ["2k", "5k", "10k", "20k", "50k"])
+    else:
+        axs[1].set_ylim(2e3, 1.2e5)
+        axs[1].set_yticks([2e3, 5e3, 1e4, 2e4, 5e4, 1e5], ["2k", "5k", "10k", "20k", "50k", "100k"])
     axs[1].minorticks_off()
     axs[2].set_ylim(0.4, 20)
     axs[2].set_yticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
 
     handles = [Line2D([0], [0], color=c, marker=m, ms=4.2, mec="black", mew=0.5, lw=1.4, label=n)
                for n, c, m in DISC]
+    if SENS:
+        handles.append(Line2D([0], [0], color=DISC[0][1], marker="o", ms=4.2, mfc="white", mec=DISC[0][1], mew=0.9,
+                              lw=1.2, ls="--", label=SENS_LABEL))
     handles.append(Patch(facecolor="#eeeeee", label="Above threshold ($\\Lambda<1$)"))
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=5, frameon=False,
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=len(handles), frameon=False,
                fontsize=6.6, handlelength=1.6, columnspacing=1.4)
     fig.subplots_adjust(bottom=0.27, top=0.80, left=0.07, right=0.99)
     fig.savefig(os.path.join(OUT, "readout_spacetime.pdf"), bbox_inches="tight")
@@ -238,7 +256,12 @@ def system_figure():
             ax.plot(Tx, ys, color=c, marker=m, ms=3.8, lw=1.3, mec="black", mew=0.4, zorder=3)
         ax.set_yscale("log")
         ax.set_xticks(Tx, ["400", "600", "800", "1000"], fontsize=6)
-        ax.set_yticks(ticks, [str(t) for t in ticks])
+        top = max(l.get_ydata().max() for l in ax.get_lines())
+        while top * 1.25 > lim[1]:                     # extend the decade ladder until the data fits
+            nxt = {1: 2, 2: 5, 5: 10}[int(f"{ticks[-1]:e}"[0])] * 10 ** int(math.floor(math.log10(ticks[-1])))
+            ticks = ticks + [nxt]
+            lim = (lim[0], nxt * 1.6)
+        ax.set_yticks(ticks, [f"{t:g}" if t < 1000 else f"{t / 1000:g}k" for t in ticks])
         ax.minorticks_off()
         ax.set_ylim(*lim)
         ax.set_xlabel("Readout length (ns)")
@@ -435,8 +458,9 @@ if __name__ == "__main__":
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--only", nargs="*", choices=list(FIGURES), default=list(FIGURES))
+    ap.add_argument("--sensitivity", help="second results dir (summary.json), drawn dashed in the spacetime figure")
     a = ap.parse_args()
-    configure(a.data, a.out)
+    configure(a.data, a.out, a.sensitivity)
     for name in a.only:
         if name == "soft" and not os.path.exists(os.path.join(DATA, "summary_soft.json")):
             continue
