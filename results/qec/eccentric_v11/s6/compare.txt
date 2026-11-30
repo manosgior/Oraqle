@@ -1,0 +1,92 @@
+1110 new results
+
+### Current noise (Heron + CNN readout), LER at d = 5 7 9 11 13
+  surface    400 ns  new 9.93e-02 8.73e-02 7.00e-02 9.07e-02 7.40e-02   | old 1.40e-01 2.82e-01 4.69e-01 4.98e-01 5.00e-01
+  surface    600 ns  new 3.81e-02 2.48e-02 2.08e-02 1.39e-02 1.02e-02   | old 7.03e-02 1.88e-01 4.33e-01 5.02e-01 5.01e-01
+  surface   1000 ns  new 2.14e-02 1.72e-02 1.22e-02 6.31e-03 4.59e-03   | old 6.07e-02 1.71e-01 4.28e-01 5.03e-01 5.04e-01
+  hh         400 ns  new 1.26e-01 1.35e-01 1.52e-01 1.54e-01 1.60e-01   | old 1.89e-01 3.77e-01 5.03e-01 5.01e-01 5.01e-01
+  hh         600 ns  new 6.80e-02 7.07e-02 5.77e-02 4.81e-02 4.29e-02   | old 1.11e-01 3.00e-01 4.85e-01 5.00e-01 4.98e-01
+  hh        1000 ns  new 6.87e-02 5.29e-02 5.32e-02 4.48e-02 3.61e-02   | old 1.04e-01 2.97e-01 4.80e-01 5.01e-01 5.00e-01
+  color      400 ns  new 1.06e-01 1.14e-01 1.66e-01 9.00e-02 6.00e-02   | old 1.75e-01 3.43e-01 4.85e-01 5.03e-01 5.00e-01
+  color      600 ns  new 5.10e-02 4.60e-02 3.19e-02 4.40e-02 1.00e-02   | old 1.03e-01 2.96e-01 4.99e-01 5.15e-01 5.10e-01
+  color     1000 ns  new 3.81e-02 3.91e-02 3.47e-02 1.21e-02 1.00e-02   | old 9.66e-02 2.82e-01 4.87e-01 4.94e-01 4.97e-01
+  bacon      400 ns  new 1.46e-01 2.27e-01 3.37e-01 4.10e-01 4.53e-01   | old 5.01e-01 4.99e-01 4.95e-01 5.01e-01 4.96e-01
+  bacon      600 ns  new 9.60e-02 1.73e-01 2.47e-01 3.93e-01 4.93e-01   | old 4.95e-01 5.05e-01 5.00e-01 4.90e-01 5.01e-01
+  bacon     1000 ns  new 9.07e-02 1.89e-01 3.37e-01 4.27e-01 4.63e-01   | old 4.92e-01 5.05e-01 4.93e-01 5.05e-01 5.08e-01
+  gross    d=12 T=200..1000  new 1.00e+00 4.77e-01 1.04e-01 6.97e-02 5.42e-02   | old 1.00e+00 9.99e-01 9.99e-01 1.00e+00 9.99e-01
+  steane   d=9 T=200..1000  new 4.97e-01 2.36e-01 1.65e-01 1.82e-01 2.20e-01   | old 3.38e-01 2.80e-01 2.68e-01 2.49e-01 2.58e-01
+
+### §6.1: duration swing (max/min over T, CNN) and discriminator spread (max/min over 7)
+  surface  d= 5 (old d= 5)  duration swing new   1577% old    590%   discriminator spread @1000 ns new    167% old     69%   CNN LER(T) new 3.83e-01 1.05e-01 3.61e-02 2.51e-02 2.29e-02
+  surface  d=13 (old d=12)  duration swing new  10417% old      1%   discriminator spread @1000 ns new    511% old      3%   CNN LER(T) new 4.87e-01 8.60e-02 1.03e-02 6.20e-03 4.63e-03
+  color    d= 5 (old d= 5)  duration swing new    775% old    335%   discriminator spread @1000 ns new     77% old     36%   CNN LER(T) new 3.50e-01 1.17e-01 5.35e-02 4.35e-02 4.00e-02
+  color    d=13 (old d=12)  duration swing new   1950% old    -     discriminator spread @1000 ns new    350% old    -     CNN LER(T) new 4.10e-01 1.90e-01 3.00e-02 4.00e-02 2.00e-02
+  hh       d= 5 (old d= 5)  duration swing new    562% old    322%   discriminator spread @1000 ns new     67% old     47%   CNN LER(T) new 4.50e-01 1.16e-01 7.53e-02 7.07e-02 6.80e-02
+  hh       d=13 (old d=12)  duration swing new   1201% old      2%   discriminator spread @1000 ns new    222% old      1%   CNN LER(T) new 4.87e-01 1.41e-01 4.52e-02 3.90e-02 3.74e-02
+  bacon    d= 5 (old d= 5)  duration swing new    424% old      2%   discriminator spread @800 ns new     50% old      4%   CNN LER(T) new 4.30e-01 1.43e-01 8.87e-02 8.20e-02 9.00e-02
+  bacon    d=13 (old d=12)  duration swing new     18% old      6%   discriminator spread @800 ns new     24% old      7%   CNN LER(T) new 5.17e-01 5.40e-01 4.60e-01 4.57e-01 4.57e-01
+
+### Noise models: LER at T = 200..1000 ns
+  heron_cnn                surface d= 5  new 3.80e-01 9.93e-02 3.81e-02 2.68e-02 2.14e-02  opt 1000   | old 4.19e-01 1.40e-01 7.03e-02 6.22e-02 6.07e-02  opt 1000
+  heron_cnn                surface d=13  new 4.80e-01 7.40e-02 1.02e-02 6.12e-03 4.59e-03  opt 1000   | old 4.94e-01 5.00e-01 5.01e-01 5.00e-01 5.04e-01  opt 200
+  heron_cnn                hh      d=13  new 4.30e-01 1.60e-01 4.29e-02 3.55e-02 3.61e-02  opt 800   | old 5.05e-01 5.01e-01 4.98e-01 4.96e-01 5.00e-01  opt 800
+  heron_cnn                color   d=13  new 5.00e-01 6.00e-02 1.00e-02 0.00e+00 1.00e-02  opt 800   | old 5.01e-01 5.00e-01 5.10e-01 5.02e-01 4.97e-01  opt 1000
+  heron_cnn                bacon   d= 5  new 4.67e-01 1.46e-01 9.60e-02 1.01e-01 9.07e-02  opt 1000   | old 4.93e-01 5.01e-01 4.95e-01 4.92e-01 4.92e-01  opt 800
+  heron_cnn                gross   d=12  new 1.00e+00 4.77e-01 1.04e-01 6.97e-02 5.42e-02  opt 1000   | old 1.00e+00 9.99e-01 9.99e-01 1.00e+00 9.99e-01  opt 400
+  heron_cnn                steane  d= 9  new 4.97e-01 2.36e-01 1.65e-01 1.82e-01 2.20e-01  opt 600   | old 3.38e-01 2.80e-01 2.68e-01 2.49e-01 2.58e-01  opt 800
+  readout_decoherence      surface d= 5  new 4.07e-01 8.07e-02 3.06e-02 2.22e-02 2.10e-02  opt 1000   | old 4.16e-01 1.37e-01 6.98e-02 6.16e-02 6.02e-02  opt 1000
+  readout_decoherence      surface d=13  new 4.67e-01 5.87e-02 7.22e-03 3.34e-03 2.81e-03  opt 1000   | old 5.01e-01 4.98e-01 5.00e-01 5.02e-01 5.02e-01  opt 400
+  readout_decoherence      hh      d=13  new 4.70e-01 8.53e-02 1.27e-02 9.61e-03 8.90e-03  opt 1000   | old 4.98e-01 4.99e-01 4.99e-01 5.00e-01 5.00e-01  opt 200
+  readout_decoherence      color   d=13  new 5.70e-01 7.00e-02 8.51e-03 7.92e-03 4.18e-03  opt 1000   | old 5.04e-01 5.03e-01 4.97e-01 5.05e-01 5.04e-01  opt 600
+  readout_decoherence      bacon   d= 5  new 3.77e-01 1.07e-01 5.81e-02 5.00e-02 5.87e-02  opt 800   | old 4.95e-01 5.01e-01 5.03e-01 4.83e-01 4.83e-01  opt 800
+  readout_decoherence      gross   d=12  new 1.00e+00 3.57e-01 5.77e-02 3.29e-02 3.02e-02  opt 1000   | old 9.99e-01 9.99e-01 9.99e-01 1.00e+00 9.99e-01  opt 200
+  readout_decoherence      steane  d= 9  new 4.93e-01 1.74e-01 1.23e-01 1.13e-01 1.42e-01  opt 800   | old 3.47e-01 2.70e-01 2.58e-01 2.55e-01 2.57e-01  opt 800
+  decoherence_only         surface d= 5  new 5.00e-06 1.50e-05 2.65e-05 4.85e-05 6.92e-05  opt 200   | old 7.50e-03 8.75e-03 7.65e-03 9.50e-03 1.06e-02  opt 200
+  decoherence_only         surface d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 5.01e-01 5.00e-01 4.99e-01 4.98e-01 5.06e-01  opt 800
+  decoherence_only         hh      d=13  new 3.00e-06 2.00e-06 3.00e-06 5.50e-06 7.00e-06  opt 400   | old 4.96e-01 5.03e-01 4.94e-01 4.99e-01 5.03e-01  opt 600
+  decoherence_only         color   d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 4.90e-01 4.87e-01 4.99e-01 5.10e-01 4.92e-01  opt 400
+  decoherence_only         bacon   d= 5  new 4.60e-04 1.57e-03 2.90e-03 4.24e-03 8.90e-03  opt 200   | old 6.00e-04 2.00e-04 0.00e+00 4.00e-04 4.00e-04  opt 600
+  decoherence_only         gross   d=12  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 1.00e+00 1.00e+00 1.00e+00 9.99e-01 1.00e+00  opt 800
+  decoherence_only         steane  d= 9  new 1.98e-02 3.65e-02 4.97e-02 7.07e-02 9.07e-02  opt 200   | old 2.28e-01 2.24e-01 2.30e-01 2.29e-01 2.38e-01  opt 400
+  boston_lowt              surface d= 5  new 6.47e-04 1.15e-03 1.74e-03 2.64e-03 4.02e-03  opt 200   | old 2.22e-02 2.46e-02 2.48e-02 2.72e-02 3.03e-02  opt 200
+  boston_lowt              surface d=13  new 2.00e-06 2.40e-05 1.13e-04 4.87e-04 1.36e-03  opt 200   | old 5.01e-01 5.03e-01 5.00e-01 5.00e-01 4.96e-01  opt 1000
+  boston_lowt              hh      d=13  new 7.49e-04 1.35e-03 2.41e-03 4.82e-03 7.95e-03  opt 200   | old 4.99e-01 5.01e-01 4.99e-01 4.95e-01 5.02e-01  opt 800
+  boston_lowt              color   d=13  new 0.00e+00 1.00e-02 0.00e+00 0.00e+00 1.00e-02  opt 200   | old 5.09e-01 5.07e-01 5.00e-01 5.11e-01 4.95e-01  opt 1000
+  boston_lowt              bacon   d= 5  new 2.22e-02 3.17e-02 5.29e-02 7.27e-02 7.93e-02  opt 200   | old 6.26e-02 6.52e-02 6.62e-02 7.26e-02 7.70e-02  opt 200
+  boston_lowt              gross   d=12  new 5.00e-05 3.60e-04 1.81e-03 7.33e-03 1.97e-02  opt 200   | old 1.00e+00 1.00e+00 1.00e+00 9.99e-01 9.99e-01  opt 800
+  boston_lowt              steane  d= 9  new 1.84e-01 1.90e-01 2.41e-01 2.94e-01 3.63e-01  opt 200   | old 3.03e-01 3.10e-01 3.07e-01 3.08e-01 3.16e-01  opt 200
+  highfid                  surface d= 5  new 3.52e-03 8.69e-04 5.88e-04 8.29e-04 8.80e-04  opt 600   | old 2.05e-02 1.08e-02 1.01e-02 1.12e-02 1.17e-02  opt 600
+  highfid                  surface d=13  new 6.56e-05 1.50e-06 1.00e-06 1.00e-06 1.50e-06  opt 600   | old 4.97e-01 4.98e-01 4.98e-01 5.08e-01 4.97e-01  opt 200
+  highfid                  hh      d=13  new 2.46e-03 1.00e-03 7.97e-04 9.48e-04 1.09e-03  opt 600   | old 4.99e-01 4.98e-01 5.04e-01 4.99e-01 4.96e-01  opt 1000
+  highfid                  color   d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 4.98e-01 4.98e-01 4.99e-01 4.99e-01 4.99e-01  opt 400
+  highfid                  bacon   d= 5  new 2.51e-02 2.25e-02 2.70e-02 3.35e-02 3.97e-02  opt 400   | old 3.89e-01 1.52e-01 1.01e-01 9.34e-02 8.50e-02  opt 1000
+  highfid                  gross   d=12  new 8.32e-04 1.03e-04 5.00e-05 5.37e-05 7.02e-05  opt 600   | old 1.00e+00 1.00e+00 1.00e+00 1.00e+00 1.00e+00  opt 200
+  highfid                  steane  d= 9  new 7.06e-02 7.75e-02 9.30e-02 1.10e-01 1.43e-01  opt 200   | old 2.37e-01 2.30e-01 2.33e-01 2.37e-01 2.45e-01  opt 400
+  futuristic               surface d= 5  new 2.41e-03 2.02e-04 5.72e-05 7.51e-05 6.12e-05  opt 600   | old 5.08e-03 1.04e-03 7.80e-04 6.20e-04 1.10e-03  opt 800
+  futuristic               surface d=13  new 1.85e-05 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt 400   | old 2.73e-01 2.09e-01 1.96e-01 1.99e-01 1.99e-01  opt 600
+  futuristic               hh      d=13  new 5.25e-05 3.00e-06 2.00e-06 5.00e-07 0.00e+00  opt 1000   | old 4.49e-01 3.96e-01 3.79e-01 3.76e-01 3.77e-01  opt 800
+  futuristic               color   d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 4.95e-01 4.47e-01 4.36e-01 4.47e-01 4.35e-01  opt 1000
+  futuristic               bacon   d= 5  new 2.33e-03 1.24e-03 1.56e-03 1.83e-03 2.40e-03  opt 400   | old 3.87e-01 1.48e-01 8.28e-02 7.72e-02 7.36e-02  opt 1000
+  futuristic               gross   d=12  new 2.60e-04 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt 400   | old 9.98e-01 9.95e-01 9.93e-01 9.88e-01 9.93e-01  opt 800
+  futuristic               steane  d= 9  new 2.21e-03 2.69e-04 1.29e-03 1.77e-03 3.60e-03  opt 400   | old 1.10e-01 8.62e-02 1.04e-01 9.26e-02 1.01e-01  opt 400
+  futuristic_fixedreadout  surface d= 5  new 1.00e-06 2.00e-06 4.50e-06 4.00e-06 9.50e-06  opt 200   | old 4.80e-04 3.60e-04 3.20e-04 4.80e-04 8.80e-04  opt 600
+  futuristic_fixedreadout  surface d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 1.67e-01 1.72e-01 1.70e-01 1.74e-01 1.79e-01  opt 200
+  futuristic_fixedreadout  hh      d=13  new 5.00e-07 5.00e-07 2.00e-06 0.00e+00 1.00e-06  opt 800   | old 3.35e-01 3.37e-01 3.38e-01 3.45e-01 3.44e-01  opt 200
+  futuristic_fixedreadout  color   d=13  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 4.24e-01 4.23e-01 4.28e-01 4.21e-01 4.21e-01  opt 800
+  futuristic_fixedreadout  bacon   d= 5  new 4.20e-04 7.30e-04 1.05e-03 1.54e-03 2.08e-03  opt 200   | old 2.60e-03 1.60e-03 2.20e-03 4.00e-03 4.40e-03  opt 400
+  futuristic_fixedreadout  gross   d=12  new 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00  opt None   | old 9.84e-01 9.84e-01 9.86e-01 9.90e-01 9.85e-01  opt 200
+  futuristic_fixedreadout  steane  d= 9  new 8.38e-04 7.62e-04 1.94e-03 1.31e-03 3.87e-03  opt 400   | old 8.78e-02 9.26e-02 9.06e-02 9.18e-02 9.98e-02  opt 200
+
+### Lattice-surgery CNOT, LER at T = 200..1000 ns
+  heron_cnn  d= 3  ECC1.1 6.70e-01 3.43e-01 2.07e-01 1.99e-01 1.57e-01  | ECCold     -        -        -        -        -     | lattice-sim     -        -        -        -        -   
+  heron_cnn  d= 5  ECC1.1 7.33e-01 3.19e-01 1.42e-01 1.13e-01 1.26e-01  | ECCold 7.46e-01 6.23e-01 5.23e-01 5.07e-01 5.08e-01  | lattice-sim 3.81e-01 4.17e-02 1.40e-02 1.44e-02 1.74e-02
+  heron_cnn  d= 7  ECC1.1 6.83e-01 2.64e-01 1.00e-01 8.20e-02 8.20e-02  | ECCold 7.51e-01 7.46e-01 7.36e-01 7.39e-01 7.37e-01  | lattice-sim 4.29e-01 3.27e-02 7.32e-03 7.42e-03 9.10e-03
+  heron_cnn  d= 9  ECC1.1 7.30e-01 2.29e-01 8.27e-02 3.81e-02 4.71e-02  | ECCold 7.49e-01 7.49e-01 7.47e-01 7.48e-01 7.54e-01  | lattice-sim 4.57e-01 2.62e-02 3.63e-03 3.41e-03 4.61e-03
+  heron_cnn  d=11  ECC1.1 7.23e-01 2.27e-01 4.58e-02 3.23e-02 2.46e-02  | ECCold 7.50e-01 7.48e-01 7.50e-01 7.53e-01 7.55e-01  | lattice-sim 4.75e-01 2.13e-02 1.68e-03 1.57e-03 2.35e-03
+  heron_cnn  d=13  ECC1.1 7.77e-01 2.16e-01 3.58e-02 2.17e-02 1.70e-02  | ECCold 7.52e-01 7.50e-01 7.51e-01 7.49e-01 7.49e-01  | lattice-sim 4.84e-01 1.73e-02 7.70e-04 7.38e-04 1.12e-03
+  futuristic d= 3  ECC1.1 3.55e-02 8.04e-03 4.47e-03 3.92e-03 4.16e-03  | ECCold     -        -        -        -        -     | lattice-sim     -        -        -        -        -   
+  futuristic d= 5  ECC1.1 7.87e-03 7.22e-04 3.57e-04 3.54e-04 3.47e-04  | ECCold 4.59e-02 2.32e-02 2.05e-02 2.24e-02 2.34e-02  | lattice-sim 5.60e-05 1.80e-05 5.40e-05 6.40e-05 1.16e-04
+  futuristic d= 7  ECC1.1 2.35e-03 1.08e-04 1.90e-05 2.70e-05 2.45e-05  | ECCold 1.35e-01 8.28e-02 7.75e-02 7.78e-02 7.97e-02  | lattice-sim 2.00e-06 4.00e-06 0.00e+00 4.00e-06 4.00e-06
+  futuristic d= 9  ECC1.1 7.70e-04 1.00e-05 1.00e-06 1.50e-06 2.00e-06  | ECCold 4.70e-01 3.61e-01 3.42e-01 3.38e-01 3.42e-01  | lattice-sim 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00
+  futuristic d=11  ECC1.1 2.15e-04 5.00e-07 0.00e+00 0.00e+00 0.00e+00  | ECCold 7.25e-01 6.94e-01 6.86e-01 6.88e-01 6.88e-01  | lattice-sim 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00
+  futuristic d=13  ECC1.1 7.43e-05 5.00e-07 0.00e+00 0.00e+00 0.00e+00  | ECCold 7.51e-01 7.49e-01 7.51e-01 7.49e-01 7.53e-01  | lattice-sim 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00
