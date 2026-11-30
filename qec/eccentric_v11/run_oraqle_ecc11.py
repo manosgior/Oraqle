@@ -134,8 +134,8 @@ def build(job):
                 return
             p = self._cache.get(gate_duration)
             if p is None:
-                px = 0.25 * (1 - math.exp(-gate_duration / t1))
-                pz = (1 - math.exp(-gate_duration / t2)) / 2 - (1 - math.exp(-gate_duration / t1)) / 4
+                px = 0.25 * (1 - math.exp(-gate_duration / t1)) * IDLE_MUL
+                pz = ((1 - math.exp(-gate_duration / t2)) / 2 - (1 - math.exp(-gate_duration / t1)) / 4) * IDLE_MUL
                 p = self._cache[gate_duration] = [min(max(px, 0), 1), min(max(px, 0), 1), min(max(pz, 0), 1)]
             circuit.append_operation("PAULI_CHANNEL_1", list(qubits), p)
 
@@ -171,6 +171,9 @@ def build(job):
 
 
 MEASURE = {"M", "MZ", "MX", "MY", "MR", "MRZ", "MRX", "MRY"}
+# Scales every T1/T2 idle channel, like lattice-sim's idle_multiplier (3 for IBM presets in the published §7, which
+# charges the waiting during readout three times). Default 1: the datasheet T1/T2.
+IDLE_MUL = float(os.environ.get("ORAQLE_IDLE_MUL", "1"))
 
 
 def readout_as_record_flip(circuit, m):

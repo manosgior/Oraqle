@@ -101,7 +101,8 @@ def decode_one(job):
             break
         batch = min(batch * 2, 100_000)
     rounds = num_rounds(CODE, d)
-    return dict(d=d, T=T, p=p, preset="ibm_boston_ecc11", label=label, chunk=chunk, shots=shots, fails=fails,
+    preset = "ibm_boston_ecc11" if E.IDLE_MUL == 1 else f"ibm_boston_ecc11_idle{E.IDLE_MUL:g}"
+    return dict(d=d, T=T, p=p, preset=preset, idle_mul=E.IDLE_MUL, label=label, chunk=chunk, shots=shots, fails=fails,
                 circuit_ns=rounds * (T + 336), rounds=rounds, detectors=c.num_detectors, qubits=c.num_qubits,
                 decode_us_per_shot=dec_s / shots * 1e6, simulator="eccentric-1.1", code=CODE, host=os.uname().nodename)
 
