@@ -262,12 +262,34 @@ def main():
     ap.add_argument("--quick", action="store_true", help="a few cheap jobs with small budgets")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--shard", default="0/1", help="i/n: run every n-th job from i (shards share --out)")
+    ap.add_argument("--ids", help="file with one job id per line: run only these (a top-up of weak points)")
+    ap.add_argument("--max-shots", type=float, help="shot cap for every job (default MAX_SHOTS per decoder)")
+    ap.add_argument("--time-budget", type=float, help="seconds per job (default TIME_BUDGET)")
+    ap.add_argument("--plan", help="JSON lines {id, shots, chunks}: run each listed job as `chunks` independently seeded "
+                    "sub-jobs (id#c<k>) of a FIXED shot count (no early stop, so the pooled rate is unbiased)")
     a = ap.parse_args()
     todo = jobs(a.sets)
     if a.quick:
         pick = lambda j: j["T"] == 600 and j["distance"] in (3, 5, 9, 12) and j["model"] in ("heron_cnn", "decoherence_only") \
             and j["disc"] == "MCMit-CNN"
         todo = [dict(j, target_errors=20, max_shots=20_000, time_budget=120) for j in todo if pick(j)]
+    if a.ids:
+        ids = {l.strip() for l in open(a.ids) if l.strip()}
+        todo = [j for j in todo if j["id"] in ids]
+    if a.plan:
+        plan = {p["id"]: p for p in map(json.loads, open(a.plan))}
+        sub = []
+        for j in todo:
+            p = plan.get(j["id"])
+            if p:
+                n = -(-int(p["shots"]) // int(p["chunks"]))
+                sub += [dict(j, id=f'{j["id"]}#c{k}', base_id=j["id"], max_shots=n, target_errors=10 ** 9,
+                             time_budget=a.time_budget or 6 * 3600) for k in range(int(p["chunks"]))]
+        todo = sub
+    if a.max_shots:
+        todo = [dict(j, max_shots=int(a.max_shots)) for j in todo]
+    if a.time_budget:
+        todo = [dict(j, time_budget=a.time_budget) for j in todo]
     os.makedirs(a.out, exist_ok=True)
     i, n = map(int, a.shard.split("/"))
     # one file per shard (hosts appending to one file over NFS can interleave); cat results*.jsonl for compare_v11.py
