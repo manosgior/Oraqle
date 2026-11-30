@@ -3,7 +3,7 @@
   plots/readout_spacetime.pdf   (a) Lambda over readout length x readout error, with each deployable
                                     discriminator's operating curve; (b) physical qubits per logical
                                     qubit and (c) spacetime per logical operation at 1e-9 per op
-  plots/decoder_load.pdf        (a) PyMatching cores per patch to keep pace with the round, vs d, one
+  plots/decoder_load.pdf        (one column) (a) PyMatching cores per patch to keep pace with the round, vs d, one
                                     line per readout length; (b) decode time per round relative to a
                                     1000 ns readout, one line per distance
   plots/system_cost.pdf         program runtime and size, syndrome rate and decoder FPGAs (system_cost.py)
@@ -66,12 +66,12 @@ def style(ax):
 
 
 def banner(ax, text):
-    ax.text(0.5, 1.03, text, transform=ax.transAxes, ha="center", va="bottom", fontsize=6.8,
+    ax.text(0.5, 1.02, text, transform=ax.transAxes, ha="center", va="bottom", fontsize=6.6,
             fontweight="bold", color=BETTER)
 
 
 def title(ax, text):
-    ax.set_title(text, fontsize=7.2, color=INK, fontweight="bold", pad=13)
+    ax.set_title(text, fontsize=7.2, color=INK, fontweight="bold", pad=11)
 
 
 def spacetime_figure():
@@ -83,7 +83,7 @@ def spacetime_figure():
                     for p in ps], dtype=float)
     lam[lam < 1] = np.nan                                          # above threshold
 
-    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.25), gridspec_kw=dict(wspace=0.62))
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 1.75), gridspec_kw=dict(wspace=0.62))
 
     ax = axs[0]
     ax.set_facecolor("#eeeeee")
@@ -143,54 +143,59 @@ def spacetime_figure():
     handles = [Line2D([0], [0], color=c, marker=m, ms=4.2, mec="black", mew=0.5, lw=1.4, label=n)
                for n, c, m in DISC]
     handles.append(Patch(facecolor="#eeeeee", label="Above threshold ($\\Lambda<1$)"))
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.04), ncol=5, frameon=False,
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=5, frameon=False,
                fontsize=6.6, handlelength=1.6, columnspacing=1.4)
-    fig.subplots_adjust(bottom=0.26, top=0.83, left=0.07, right=0.99)
+    fig.subplots_adjust(bottom=0.27, top=0.80, left=0.07, right=0.99)
     fig.savefig(os.path.join(OUT, "readout_spacetime.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "readout_spacetime.png"), bbox_inches="tight", dpi=200)
 
 
 def decoder_figure():
+    """plots/decoder_load.pdf, one column wide: (a) PyMatching cores per patch vs d, one line per readout
+    length; (b) decode time per round relative to a 1000 ns readout, one line per distance."""
     dec = S["decode"]
     ds = sorted({r["d"] for r in dec})
-    fig, axs = plt.subplots(1, 2, figsize=(7.1, 2.4), gridspec_kw=dict(wspace=0.3))
+    fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.65), gridspec_kw=dict(wspace=0.5))
+    leg = dict(fontsize=5.6, frameon=True, framealpha=0.9, edgecolor="none", handlelength=1.1,
+               columnspacing=0.6, borderpad=0.25, labelspacing=0.2, handletextpad=0.35)
 
     ax = axs[0]
     for i, T in enumerate(DURATIONS):
         rows = sorted((r for r in dec if r["T"] == T), key=lambda r: r["d"])
         # two patches per experiment; cores = per-patch decode time per round / round length
         ax.plot([r["d"] for r in rows], [r["batch_ns_per_round"] / 2 / (T + 340) for r in rows],
-                color=RAMP[i], marker="o", ms=3.8, lw=1.4, mec="black", mew=0.4, label=f"{T} ns")
+                color=RAMP[i], marker="o", ms=2.8, lw=1.1, mec="black", mew=0.3, label=f"{T} ns")
     ax.axhline(1, color=MUTED, lw=0.7, ls=":")
     ax.set_yscale("log")
-    ax.set_xticks(ds)
+    ax.set_ylim(0.3, 1500)
+    ax.set_xticks(ds[::2])
     ax.set_xlabel("Code distance $d$")
-    ax.set_ylabel("CPU cores per patch\n(to keep pace with the round)")
+    ax.set_ylabel("CPU cores per patch\n(to keep pace with the round)", fontsize=6.4)
     style(ax)
     banner(ax, "Lower is better ↓")
-    title(ax, "(a) Decoder provisioning")
-    ax.legend(title="Readout length", title_fontsize=6.4, fontsize=6.2, frameon=False, loc="upper center",
-              bbox_to_anchor=(0.5, -0.3), ncol=5, handlelength=1.4, columnspacing=1.0)
+    title(ax, "(a) Provisioning")
+    # ordinal ramp: label the extremes directly instead of a five-entry legend
+    ax.text(17.2, 420, "200 ns", color=RAMP[0], fontsize=5.8, ha="right", va="bottom", fontweight="bold")
+    ax.text(17.4, 7.5, "1000 ns", color=RAMP[-1], fontsize=5.8, ha="right", va="top", fontweight="bold")
 
     ax = axs[1]
     sel = [5, 9, 13, 17]
     for i, d in enumerate(sel):
         rows = {r["T"]: r for r in dec if r["d"] == d}
         ax.plot(DURATIONS, [rows[T]["batch_ns_per_round"] / rows[1000]["batch_ns_per_round"] for T in DURATIONS],
-                color=RAMP[i + 1], marker="o", ms=3.8, lw=1.4, mec="black", mew=0.4, label=f"$d{{=}}{d}$")
+                color=RAMP[i + 1], marker="o", ms=2.8, lw=1.1, mec="black", mew=0.3, label=f"$d{{=}}{d}$")
     ax.axhline(1, color=MUTED, lw=0.7, ls=":")
     ax.set_yscale("log")
     ax.set_yticks([1, 2, 4, 8], ["1", "2", "4", "8"])
     ax.minorticks_off()
-    ax.set_xticks(DURATIONS)
+    ax.set_xticks([200, 600, 1000])
     ax.set_xlabel("Readout length (ns)")
-    ax.set_ylabel("Decode time per round\n(rel. to 1000 ns readout)")
+    ax.set_ylabel("Decode time per round\n(rel. to 1000 ns readout)", fontsize=6.4)
     style(ax)
     banner(ax, "Lower is better ↓")
-    title(ax, "(b) Decoder work per round")
-    ax.legend(title="Code distance", title_fontsize=6.4, fontsize=6.2, frameon=False, loc="upper center",
-              bbox_to_anchor=(0.5, -0.3), ncol=4, handlelength=1.4, columnspacing=1.0)
-    fig.subplots_adjust(top=0.82, bottom=0.2, left=0.09, right=0.99)
+    title(ax, "(b) Work per round")
+    ax.legend(loc="upper right", ncol=1, **leg)
+    fig.subplots_adjust(top=0.78, bottom=0.2, left=0.15, right=0.99)
     fig.savefig(os.path.join(OUT, "decoder_load.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "decoder_load.png"), bbox_inches="tight", dpi=200)
 
@@ -205,7 +210,7 @@ def system_figure():
                ("MCMit-CNN/400/Micro Blossom", "CNN, 400 ns", "#2a78d6", "////"),
                ("QubiCML/1000/Micro Blossom", "QubiCML, 1000 ns", "#eda100", None)]
     names = list(C["workloads"])
-    fig, axs = plt.subplots(1, 4, figsize=(7.1, 2.3), gridspec_kw=dict(wspace=0.62, width_ratios=[1.35, 1.35, 1, 1]))
+    fig, axs = plt.subplots(1, 4, figsize=(7.1, 1.9), gridspec_kw=dict(wspace=0.62, width_ratios=[1.35, 1.35, 1, 1]))
     x = np.arange(len(names))
     wdt = 0.8 / len(configs)
     for ax, key, ylab, ttl, scale in ((axs[0], "runtime_s", "Program runtime (s)", "(a) Time-to-solution", 1),
@@ -244,9 +249,9 @@ def system_figure():
     h = [Patch(facecolor=c if not hatch else "white", edgecolor=c if hatch else "none", hatch=hatch, label=lab)
          for _, lab, c, hatch in configs]
     h += [Line2D([0], [0], color=c, marker=m, ms=3.8, mec="black", mew=0.4, lw=1.3, label=n) for n, c, m in DISC]
-    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.03), ncol=8, frameon=False, fontsize=6,
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=8, frameon=False, fontsize=6,
                handlelength=1.4, columnspacing=0.9)
-    fig.subplots_adjust(bottom=0.3, top=0.82, left=0.06, right=0.995)
+    fig.subplots_adjust(bottom=0.32, top=0.80, left=0.06, right=0.995)
     fig.savefig(os.path.join(OUT, "system_cost.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "system_cost.png"), bbox_inches="tight", dpi=200)
 
@@ -258,7 +263,7 @@ def soft_figure():
     pts = {(s["T"], float(s["label"][6:])): s for s in SS}
     Ts = [400, 600, 800, 1000]
     fs = sorted({f for _, f in pts})
-    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.25), gridspec_kw=dict(wspace=0.42))
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 1.75), gridspec_kw=dict(wspace=0.42))
 
     ax = axs[0]
     for i, T in enumerate(Ts):
@@ -268,11 +273,12 @@ def soft_figure():
     ax.set_xlabel("Flagged measurements (%)")
     ax.set_ylabel(r"$\Lambda$")
     ax.set_xticks([0, 5, 10, 15, 20])
+    ax.set_ylim(0.9, 3.0)
     style(ax)
     banner(ax, "Higher is better ↑")
     title(ax, "(a) Error suppression")
-    ax.legend(title="Readout length", title_fontsize=6.2, fontsize=6, frameon=False, loc="upper center",
-              bbox_to_anchor=(0.5, -0.3), ncol=4, handlelength=1.3, columnspacing=0.8)
+    ax.legend(fontsize=5.8, frameon=True, framealpha=0.9, edgecolor="none", loc="lower right", ncol=2,
+              handlelength=1.2, columnspacing=0.8, borderpad=0.3, labelspacing=0.25, handletextpad=0.4)
 
     base = pts[(1000, 0.0)]["spacetime@1e-09"]
     best = {T: min((f for f in fs if pts[(T, f)].get("spacetime@1e-09")), key=lambda f: pts[(T, f)]["spacetime@1e-09"])
@@ -318,9 +324,9 @@ def soft_figure():
     h = [Line2D([0], [0], color=HARD[0], marker=HARD[1], ms=4.2, mec="black", mew=0.5, lw=1.4, label="Hard readout (1 bit)"),
          Line2D([0], [0], color=SOFT[0], marker=SOFT[1], ms=4.2, mec="black", mew=0.5, lw=1.4,
                 label="Soft readout, best flag fraction (2 bits)")]
-    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.68, -0.03), ncol=2, frameon=False, fontsize=6.6,
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=False, fontsize=6.6,
                handlelength=1.6, columnspacing=1.4)
-    fig.subplots_adjust(bottom=0.27, top=0.83, left=0.06, right=0.99)
+    fig.subplots_adjust(bottom=0.27, top=0.80, left=0.06, right=0.99)
     fig.savefig(os.path.join(OUT, "soft_readout.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "soft_readout.png"), bbox_inches="tight", dpi=200)
 
@@ -339,7 +345,7 @@ def decoder_choice_figure(program="Ising-100"):
            ("mwpm_c", "Correlated matching", "#1baf7a", "^", "-", "black"),
            ("mwpm_q4", "4-level weights", "#eda100", "D", "-", "black"),
            ("mwpm_u", "Uniform weights", "#eb6834", "s", "-", "black")]
-    fig, axs = plt.subplots(1, 4, figsize=(7.1, 2.3),
+    fig, axs = plt.subplots(1, 4, figsize=(7.1, 1.95),
                             gridspec_kw=dict(wspace=0.55, width_ratios=[1, 1, 1.3, 1.3]))
 
     for ax, key in ((axs[0], "Lambda"), (axs[1], "spacetime_rel")):
@@ -411,9 +417,9 @@ def decoder_choice_figure(program="Ising-100"):
     h += [Patch(facecolor=c, edgecolor="#2a78d6" if hatch else "none", hatch=hatch, lw=0.6, label=lab)
           for _, lab, c, hatch in HW]
     h.append(Line2D([0], [0], color="none", marker="$×$", mfc=MUTED, mec=MUTED, ms=5, label="above threshold"))
-    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=6, frameon=False, fontsize=6,
-               handlelength=1.6, columnspacing=1.1)
-    fig.subplots_adjust(bottom=0.34, top=0.82, left=0.06, right=0.995)
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=6, frameon=False, fontsize=6,
+               handlelength=1.6, columnspacing=1.1, labelspacing=0.3)
+    fig.subplots_adjust(bottom=0.36, top=0.80, left=0.06, right=0.995)
     fig.savefig(os.path.join(OUT, "decoder_choice.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "decoder_choice.png"), bbox_inches="tight", dpi=200)
 
