@@ -31,8 +31,8 @@ import run_oraqle_ecc11 as E   # sets the one-thread / no-Qiskit-pool environmen
 T_GRID = list(range(200, 1001, 100))
 P_GRID = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.10, 0.12, 0.15, 0.20]
 DISTANCES = [3, 5, 7, 9, 11, 13]
-SHOT_CAP = {3: 4e6, 5: 4e6, 7: 3e6, 9: 2e6, 11: 1.5e6, 13: 1e6}
-CHUNKS = {3: 1, 5: 1, 7: 2, 9: 4, 11: 8, 13: 12}
+SHOT_CAP = {3: 4e6, 5: 4e6, 7: 3e6, 9: 2e6, 11: 1.5e6, 13: 1e6, 15: 8e5}
+CHUNKS = {3: 1, 5: 1, 7: 2, 9: 4, 11: 8, 13: 12, 15: 16}
 DISCS = ["Baseline FNN", "HERQULES", "QubiCML", "KLiNQ", "MCMit-T", "MCMit-CNN"]   # §7's six (no linear threshold)
 CODE = "ls_merge"
 
