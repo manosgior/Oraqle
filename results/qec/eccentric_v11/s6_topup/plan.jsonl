@@ -1,0 +1,95 @@
+{"id": "noise/color/d13/futuristic/MCMit-CNN/1000", "shots": 5856, "chunks": 32}
+{"id": "noise/color/d13/futuristic/MCMit-CNN/600", "shots": 7104, "chunks": 32}
+{"id": "noise/color/d13/readout_decoherence/MCMit-CNN/600", "shots": 2944, "chunks": 32}
+{"id": "noise/color/d13/futuristic_fixedreadout/MCMit-CNN/800", "shots": 13856, "chunks": 32}
+{"id": "noise/color/d13/futuristic_fixedreadout/MCMit-CNN/400", "shots": 20256, "chunks": 32}
+{"id": "noise/color/d13/readout_decoherence/MCMit-CNN/1000", "shots": 5984, "chunks": 32}
+{"id": "noise/color/d13/futuristic/MCMit-CNN/200", "shots": 11168, "chunks": 32}
+{"id": "noise/color/d11/readout_decoherence/MCMit-CNN/1000", "shots": 2048, "chunks": 32}
+{"id": "noise/color/d11/heron_cnn/MCMit-CNN/800", "shots": 1376, "chunks": 32}
+{"id": "noise/color/d11/futuristic/MCMit-CNN/200", "shots": 20288, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/KLiNQ/800", "shots": 448, "chunks": 32}
+{"id": "noise/color/d11/highfid/MCMit-CNN/400", "shots": 5472, "chunks": 32}
+{"id": "noise/color/d11/highfid/MCMit-CNN/800", "shots": 5024, "chunks": 32}
+{"id": "noise/color/d11/boston_lowt/MCMit-CNN/200", "shots": 2528, "chunks": 32}
+{"id": "noise/color/d11/heron_cnn/MCMit-CNN/400", "shots": 288, "chunks": 32}
+{"id": "noise/color/d11/boston_lowt/MCMit-CNN/600", "shots": 5152, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Baseline FNN/600", "shots": 512, "chunks": 32}
+{"id": "noise/color/d11/readout_decoherence/MCMit-CNN/600", "shots": 1472, "chunks": 32}
+{"id": "noise/color/d11/boston_lowt/MCMit-CNN/1000", "shots": 2784, "chunks": 32}
+{"id": "noise/color/d13/heron_cnn/MCMit-CNN/800", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Baseline FNN/1000", "shots": 1280, "chunks": 32}
+{"id": "noise/color/d11/futuristic/MCMit-CNN/600", "shots": 21376, "chunks": 32}
+{"id": "noise/color/d13/highfid/MCMit-CNN/400", "shots": 5024, "chunks": 32}
+{"id": "noise/color/d11/futuristic/MCMit-CNN/1000", "shots": 21728, "chunks": 32}
+{"id": "noise/color/d13/heron_cnn/MCMit-CNN/400", "shots": 448, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-CNN/800", "shots": 640, "chunks": 32}
+{"id": "noise/color/d13/highfid/MCMit-CNN/800", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-T/1000", "shots": 1280, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/HERQULES/800", "shots": 864, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/QubiCML/600", "shots": 512, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Linear Threshold/600", "shots": 448, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/KLiNQ/400", "shots": 192, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-T/600", "shots": 448, "chunks": 32}
+{"id": "noise/color/d13/boston_lowt/MCMit-CNN/1000", "shots": 2528, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/QubiCML/1000", "shots": 288, "chunks": 32}
+{"id": "noise/color/d13/boston_lowt/MCMit-CNN/200", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Linear Threshold/1000", "shots": 864, "chunks": 32}
+{"id": "noise/color/d13/boston_lowt/MCMit-CNN/600", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-CNN/400", "shots": 160, "chunks": 32}
+{"id": "noise/color/d9/heron_cnn/MCMit-CNN/800", "shots": 672, "chunks": 32}
+{"id": "noise/color/d9/futuristic/MCMit-CNN/200", "shots": 23968, "chunks": 32}
+{"id": "noise/color/d9/highfid/MCMit-CNN/400", "shots": 8864, "chunks": 32}
+{"id": "noise/color/d9/highfid/MCMit-CNN/800", "shots": 17152, "chunks": 32}
+{"id": "noise/color/d9/boston_lowt/MCMit-CNN/200", "shots": 17024, "chunks": 32}
+{"id": "noise/color/d9/boston_lowt/MCMit-CNN/600", "shots": 8000, "chunks": 32}
+{"id": "noise/color/d9/boston_lowt/MCMit-CNN/1000", "shots": 3488, "chunks": 32}
+{"id": "noise/color/d7/boston_lowt/MCMit-CNN/600", "shots": 3360, "chunks": 32}
+{"id": "noise/color/d7/highfid/MCMit-CNN/400", "shots": 4032, "chunks": 32}
+{"id": "noise/color/d7/boston_lowt/MCMit-CNN/200", "shots": 5408, "chunks": 32}
+{"id": "noise/color/d7/highfid/MCMit-CNN/800", "shots": 9152, "chunks": 32}
+{"id": "noise/color/d13/readout_decoherence/MCMit-CNN/400", "shots": 384, "chunks": 32}
+{"id": "noise/color/d13/futuristic_fixedreadout/MCMit-CNN/600", "shots": 20928, "chunks": 32}
+{"id": "noise/color/d13/readout_decoherence/MCMit-CNN/800", "shots": 3168, "chunks": 32}
+{"id": "noise/color/d13/futuristic/MCMit-CNN/400", "shots": 8960, "chunks": 32}
+{"id": "noise/color/d13/futuristic/MCMit-CNN/800", "shots": 7712, "chunks": 32}
+{"id": "noise/color/d13/futuristic_fixedreadout/MCMit-CNN/1000", "shots": 14016, "chunks": 32}
+{"id": "noise/color/d13/futuristic_fixedreadout/MCMit-CNN/200", "shots": 24256, "chunks": 32}
+{"id": "noise/color/d11/heron_cnn/MCMit-CNN/1000", "shots": 2080, "chunks": 32}
+{"id": "noise/color/d11/readout_decoherence/MCMit-CNN/800", "shots": 2752, "chunks": 32}
+{"id": "noise/color/d11/heron_cnn/MCMit-CNN/600", "shots": 576, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/HERQULES/600", "shots": 640, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/QubiCML/800", "shots": 384, "chunks": 32}
+{"id": "noise/color/d11/highfid/MCMit-CNN/200", "shots": 4608, "chunks": 32}
+{"id": "noise/color/d11/highfid/MCMit-CNN/1000", "shots": 4576, "chunks": 32}
+{"id": "noise/color/d11/highfid/MCMit-CNN/600", "shots": 9760, "chunks": 32}
+{"id": "noise/color/d13/boston_lowt/MCMit-CNN/400", "shots": 2528, "chunks": 32}
+{"id": "noise/color/d11/boston_lowt/MCMit-CNN/400", "shots": 8512, "chunks": 32}
+{"id": "noise/color/d11/boston_lowt/MCMit-CNN/800", "shots": 4352, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-CNN/1000", "shots": 1280, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/HERQULES/1000", "shots": 1280, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-T/800", "shots": 1280, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-T/400", "shots": 160, "chunks": 32}
+{"id": "noise/color/d13/highfid/MCMit-CNN/1000", "shots": 5024, "chunks": 32}
+{"id": "noise/color/d9/heron_cnn/MCMit-CNN/600", "shots": 800, "chunks": 32}
+{"id": "noise/color/d13/heron_cnn/MCMit-CNN/600", "shots": 2528, "chunks": 32}
+{"id": "noise/color/d9/heron_cnn/MCMit-CNN/1000", "shots": 736, "chunks": 32}
+{"id": "noise/color/d13/heron_cnn/MCMit-CNN/1000", "shots": 2528, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Linear Threshold/800", "shots": 1280, "chunks": 32}
+{"id": "noise/color/d9/highfid/MCMit-CNN/200", "shots": 3712, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/KLiNQ/600", "shots": 512, "chunks": 32}
+{"id": "noise/color/d9/highfid/MCMit-CNN/600", "shots": 13984, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/MCMit-CNN/600", "shots": 864, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/KLiNQ/1000", "shots": 640, "chunks": 32}
+{"id": "noise/color/d9/boston_lowt/MCMit-CNN/400", "shots": 4416, "chunks": 32}
+{"id": "noise/color/d9/boston_lowt/MCMit-CNN/800", "shots": 2112, "chunks": 32}
+{"id": "noise/color/d13/highfid/MCMit-CNN/600", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Baseline FNN/800", "shots": 5024, "chunks": 32}
+{"id": "noise/color/d13/highfid/MCMit-CNN/200", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Baseline FNN/400", "shots": 288, "chunks": 32}
+{"id": "noise/color/d13/boston_lowt/MCMit-CNN/800", "shots": 5024, "chunks": 32}
+{"id": "disc/color/d13/heron_cnn/Linear Threshold/400", "shots": 160, "chunks": 32}
+{"id": "noise/color/d7/highfid/MCMit-CNN/200", "shots": 4064, "chunks": 32}
+{"id": "noise/color/d7/highfid/MCMit-CNN/600", "shots": 6336, "chunks": 32}
+{"id": "noise/color/d7/boston_lowt/MCMit-CNN/400", "shots": 3904, "chunks": 32}
+{"id": "noise/color/d7/highfid/MCMit-CNN/1000", "shots": 5088, "chunks": 32}
