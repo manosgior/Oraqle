@@ -76,6 +76,9 @@ def main():
                "Low coherence + decoder backlog", "ler_pair_noise")
     P.six_pair(f"{NM}/ler_noise_models_highfid.csv", "High-fidelity readout",
                f"{NM}/ler_noise_models_futuristic.csv", "Futuristic noise", "ler_pair_future")
+    # ICS version: one figure, current (left) and futuristic (right); low-coherence and high-fidelity panels in arXiv only
+    P.six_pair(cur, "Current ibm_boston noise", f"{NM}/ler_noise_models_futuristic.csv", "Futuristic noise",
+               "ler_pair_current_future")
 
 
 if __name__ == "__main__":
