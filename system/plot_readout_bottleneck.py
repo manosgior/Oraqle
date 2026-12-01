@@ -228,7 +228,9 @@ def decoder_figure():
 def system_figure():
     """plots/system_cost.pdf: (a) runtime and (b) physical qubits of each workload (1% failure budget,
     Helios reaction wait) for four readout operating points; (c) hard-decision syndrome bandwidth and
-    (d) Helios V80 cards per logical qubit at 1e-9 per op, vs readout length (system_cost.py)."""
+    (d) Micro Blossom V80 cards per logical qubit at 1e-9 per op, vs readout length (system_cost.py). (c) and (d) are
+    relative to MCMit-CNN at 1000 ns: the absolute values inherit today's Lambda ~ 2 (d ~ 60-160) and a footprint law
+    extrapolated far beyond any synthesized decoder, while the ratios barely depend on the target error or the anchor."""
     C = json.load(open(os.path.join(DATA, "system_cost.json")))
     configs = [("MCMit-CNN/1000/Micro Blossom", "CNN, 1000 ns", "#2a78d6", None),
                ("MCMit-CNN/600/Micro Blossom", "CNN, 600 ns", "#86b6ef", None),
@@ -254,15 +256,17 @@ def system_figure():
 
     Tx = [400, 600, 800, 1000]
     for ax, key, ylab, ttl, ticks, lim in (
-            (axs[2], "gbps_hard", "Syndrome Gb/s / logical qubit", "(c) Syndrome rate", [1, 2, 5, 10, 20, 50], (1.2, 60)),
-            (axs[3], "v80_microblossom", "Decoder FPGAs / logical qubit\n(Micro Blossom on V80)", "(d) Decoding",
-             [10, 20, 50, 100, 200, 500], (7, 800))):
+            (axs[2], "gbps_hard", "Syndrome bandwidth\n(rel. to CNN @ 1000 ns)", "(c) Syndrome rate", [1, 2, 5, 10], (0.8, 16)),
+            (axs[3], "v80_microblossom", "Decoding hardware\n(rel. to CNN @ 1000 ns)", "(d) Decoding",
+             [1, 2, 5, 10, 20], (0.8, 32))):
+        ref = C["per_lq"]["MCMit-CNN/1000"][key]
         for name, c, m in DISC:
-            ys = [C["per_lq"][f"{name}/{T}"][key] for T in Tx]
+            ys = [C["per_lq"][f"{name}/{T}"][key] / ref for T in Tx]
             ax.plot(Tx, ys, color=c, marker=m, ms=3.8, lw=1.3, mec="black", mew=0.4, zorder=3)
+        ax.axhline(1, color=MUTED, lw=0.7, ls=":", zorder=2)
         ax.set_yscale("log")
         ax.set_xticks(Tx, ["400", "600", "800", "1000"], fontsize=6)
-        top = max(l.get_ydata().max() for l in ax.get_lines())
+        top = max(np.max(np.asarray(l.get_ydata(), float)) for l in ax.get_lines())
         while top * 1.25 > lim[1]:                     # extend the decade ladder until the data fits
             nxt = {1: 2, 2: 5, 5: 10}[int(f"{ticks[-1]:e}"[0])] * 10 ** int(math.floor(math.log10(ticks[-1])))
             ticks = ticks + [nxt]
