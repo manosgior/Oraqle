@@ -178,11 +178,14 @@ def decoder_figure():
                columnspacing=0.6, borderpad=0.25, labelspacing=0.2, handletextpad=0.35)
 
     ax = axs[0]
+    ends = {}
     for i, T in enumerate(DURATIONS):
         rows = sorted((r for r in dec if r["T"] == T), key=lambda r: r["d"])
         # two patches per experiment; cores = per-patch decode time per round / round length
-        ax.plot([r["d"] for r in rows], [r["batch_ns_per_round"] / 2 / (T + 340) for r in rows],
+        ys = [r["batch_ns_per_round"] / 2 / (T + 340) for r in rows]
+        ax.plot([r["d"] for r in rows], ys,
                 color=RAMP[i], marker="o", ms=2.8, lw=1.1, mec="black", mew=0.3, label=f"{T} ns")
+        ends[T] = (rows[-1]["d"], ys[-1])
     ax.axhline(1, color=MUTED, lw=0.7, ls=":")
     ax.set_yscale("log")
     ax.set_ylim(0.3, 1500)
@@ -193,8 +196,11 @@ def decoder_figure():
     banner(ax, "Lower is better ↓")
     title(ax, "(a) Provisioning")
     # ordinal ramp: label the extremes directly instead of a five-entry legend
-    ax.text(17.2, 420, "200 ns", color=RAMP[0], fontsize=5.8, ha="right", va="bottom", fontweight="bold")
-    ax.text(17.4, 7.5, "1000 ns", color=RAMP[-1], fontsize=5.8, ha="right", va="top", fontweight="bold")
+    # anchored to the last point of each extreme curve (right-aligned there), so they stay inside the axes
+    x, y = ends[DURATIONS[0]]
+    ax.text(x, y * 1.8, f"{DURATIONS[0]} ns", color=RAMP[0], fontsize=5.8, ha="right", va="bottom", fontweight="bold")
+    x, y = ends[DURATIONS[-1]]
+    ax.text(x, y / 2.6, f"{DURATIONS[-1]} ns", color=RAMP[-1], fontsize=5.8, ha="right", va="top", fontweight="bold")
 
     ax = axs[1]
     full = sorted(d for d in {r["d"] for r in dec} if set(DURATIONS) <= {r["T"] for r in dec if r["d"] == d})
