@@ -7,6 +7,7 @@ Lienhard: published sweep (unfiltered) and the unfiltered window recomputation (
 geometric mean of Q1, Q3, Q4, Q5. Other devices: results/linear_*.json. Everything unfiltered.
 
     python extras/cross_dataset/fig_paper_readout.py ../oraqle-ics/plots/readout_datasets.pdf
+    python extras/cross_dataset/fig_paper_readout.py OUT.pdf --column    # ICS version: panel (a) only, one column
 """
 import csv
 import glob
@@ -26,7 +27,9 @@ from matplotlib.lines import Line2D  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 RES = HERE / "results"
 REPO = HERE.parents[1]
-OUT = sys.argv[1] if len(sys.argv) > 1 else str(RES / "readout_datasets.pdf")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+COLUMN = "--column" in sys.argv
+OUT = ARGS[0] if ARGS else str(RES / "readout_datasets.pdf")
 
 PAL = sns.color_palette("deep")
 DEV = [  # name, colour, marker, linestyle
@@ -139,5 +142,30 @@ def main():
     print("wrote", OUT)
 
 
+def main_column():
+    """One column wide, duration sweep only (the window panel stays in the two-panel arXiv version)."""
+    w, h = 3.33, 1.95
+    left, right = 0.13, 0.985
+    fig = plt.figure(figsize=(w, h))
+    a = fig.add_axes([left, 0.62 / h, right - left, 1 - 0.62 / h - 0.22 / h])
+    draw(a, duration_curves(), mark_best=True)
+    a.set_xscale("log")
+    a.set_xlim(0.09, 22)
+    a.set_xticks([0.1, 0.3, 1, 3, 10])
+    a.set_xticklabels(["0.1", "0.3", "1", "3", "10"])
+    a.axvline(1, color="0.35", lw=0.6, ls=":")
+    style(a, "", "Readout duration from signal onset (µs, log)", "Assignment fidelity")
+    a.set_ylim(0.48, 1.0)
+    a.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    fig.text((left + right) / 2, 1 - 0.02 / h, "Higher is better ↑", ha="center", va="top",
+             fontsize=LEGEND_FS, fontweight="bold", color=CUE)
+    handles = [Line2D([0], [0], color=c, marker=m, ls=ls, ms=MS + 0.6, mec="white", mew=MEW, lw=LW) for _, c, m, ls in DEV]
+    labels = [n + (" (sweep)" if n.startswith("Zheng") else "") for n, *_ in DEV]
+    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=((left + right) / 2, 0.0),
+               fontsize=LEGEND_FS, frameon=False, handlelength=2.2, columnspacing=1.0, labelspacing=0.3)
+    fig.savefig(OUT, bbox_inches=None)
+    print("wrote", OUT)
+
+
 if __name__ == "__main__":
-    main()
+    main_column() if COLUMN else main()
